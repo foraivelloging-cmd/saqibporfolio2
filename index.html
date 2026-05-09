@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Saqib | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#3b82f6', // blue-500
+                        secondary: '#1e40af', // blue-800
+                        dark: '#0f172a', // slate-900
+                        light: '#f8fafc', // slate-50
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for extra polish */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Gallery Grid Layout */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1rem;
+        }
+        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        @media (min-width: 1280px) { .masonry-grid { column-count: 4; } }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+
+        /* Modal Styles */
+        #imageModal {
+            transition: opacity 0.3s ease;
+        }
+        #imageModal.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #imageModal:not(.hidden) {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold tracking-tighter">
+                        SAQIB<span class="text-primary">.</span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#about" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#skills" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                        <a href="#gallery" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Gallery</a>
+                        <a href="#contact" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-full text-sm font-medium transition-colors shadow-lg shadow-primary/30">Contact Me</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu, show/hide based on menu state. -->
+        <div class="md:hidden hidden bg-slate-900 border-b border-slate-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="hover:text-primary block px-3 py-2 rounded-md text-base font-medium mobile-link">Home</a>
+                <a href="#about" class="hover:text-primary block px-3 py-2 rounded-md text-base font-medium mobile-link">About</a>
+                <a href="#skills" class="hover:text-primary block px-3 py-2 rounded-md text-base font-medium mobile-link">Skills</a>
+                <a href="#gallery" class="hover:text-primary block px-3 py-2 rounded-md text-base font-medium mobile-link">Gallery</a>
+                <a href="#contact" class="hover:text-primary block px-3 py-2 rounded-md text-base font-medium mobile-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+        <!-- Background Effects -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[100px] -z-10"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[100px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
+                
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2 text-center lg:text-left">
+                    <p class="text-primary font-medium tracking-wide mb-2">Hello, I am</p>
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-4 tracking-tight leading-tight">
+                        Muhammad <br/>
+                        <span class="gradient-text">Saqib</span>
+                    </h1>
+                    <h2 class="text-xl sm:text-2xl text-gray-400 mb-6 font-light">
+                        Creative Visual Artist & Content Creator
+                    </h2>
+                    <p class="text-gray-300 mb-8 max-w-2xl mx-auto lg:mx-0 text-lg leading-relaxed">
+                        A 17-year-old passionate learner exploring modern technology, building digital solutions, and crafting engaging visual content from Faisalabad, Pakistan.
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 mb-8">
+                        <a href="#contact" class="bg-primary hover:bg-blue-600 text-white px-8 py-3 rounded-full font-medium transition-all shadow-lg shadow-primary/30 flex items-center gap-2">
+                            Hire Me <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#portfolio" class="bg-transparent border border-gray-600 hover:border-gray-400 text-white px-8 py-3 rounded-full font-medium transition-all">
+                            View Work
+                        </a>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="flex justify-center lg:justify-start gap-5">
+                        <a href="https://wa.me/923478936242" target="_blank" class="text-gray-400 hover:text-[#25D366] transition-colors text-2xl" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=100085188689033" target="_blank" class="text-gray-400 hover:text-[#1877F2] transition-colors text-2xl" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/mr_saqib242" target="_blank" class="text-gray-400 hover:text-[#E4405F] transition-colors text-2xl" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@mr_saqib_242" target="_blank" class="text-gray-400 hover:text-white transition-colors text-2xl" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.snapchat.com/add/mrsaqib242" target="_blank" class="text-gray-400 hover:text-[#FFFC00] transition-colors text-2xl" title="Snapchat"><i class="fab fa-snapchat"></i></a>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="w-full lg:w-1/2 flex justify-center relative">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96">
+                        <!-- Decorative border -->
+                        <div class="absolute inset-0 rounded-full border-2 border-primary/30 animate-spin-slow" style="animation-duration: 15s;"></div>
+                        <div class="absolute inset-4 rounded-full border border-gray-700"></div>
+                        <!-- Profile Image -->
+                        <img src="https://ik.imagekit.io/shaban/SHABAN-1768575063823_VKv0h9E-k.jpg" alt="Muhammad Saqib" class="absolute inset-2 w-[calc(100%-16px)] h-[calc(100%-16px)] rounded-full object-cover shadow-2xl shadow-primary/20 z-10">
+                        
+                        <!-- Floating badges -->
+                        <div class="absolute top-10 -right-4 bg-slate-800 p-3 rounded-xl border border-slate-700 shadow-xl z-20 animate-bounce" style="animation-duration: 3s;">
+                            <i class="fas fa-code text-primary text-xl"></i>
+                        </div>
+                        <div class="absolute bottom-10 -left-4 bg-slate-800 p-3 rounded-xl border border-slate-700 shadow-xl z-20 animate-bounce" style="animation-duration: 4s; animation-delay: 1s;">
+                            <i class="fas fa-camera text-purple-400 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-900/50 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">About <span class="gradient-text">Me</span></h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="rounded-2xl overflow-hidden border border-slate-700 shadow-2xl relative group">
+                    <div class="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                    <img src="https://ik.imagekit.io/shaban/SHABAN-1768573425069_nIPVZQOaT.jpg" alt="Saqib Visuals" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4">My Journey & Objective</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        I am a passionate and motivated learner with a strong interest in modern technology and creativity. I enjoy exploring new tools, building digital solutions, and creating engaging visual content. I believe in continuous learning and using technology to create meaningful digital experiences.
+                    </p>
+                    <p class="text-gray-300 mb-8 leading-relaxed">
+                        My objective is to grow as a tech professional and creative developer by learning new technologies and creating impactful digital content that inspires others.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Name</p>
+                            <p class="font-medium">Muhammad Saqib</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Brand</p>
+                            <p class="font-medium text-primary">Saqib Visuals</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Age</p>
+                            <p class="font-medium">17 Years</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Location</p>
+                            <p class="font-medium">Faisalabad, Pakistan</p>
+                        </div>
+                    </div>
+
+                    <blockquote class="border-l-4 border-primary pl-4 py-2 italic text-gray-400 bg-slate-800/50 rounded-r-lg">
+                        "Success is not just what you accomplish in your life, it's about what you inspire others to do."
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Interests -->
+    <section id="skills" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Skills & <span class="gradient-text">Interests</span></h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Skills -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                        <i class="fas fa-tools text-primary"></i> Professional Skills
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <span class="font-medium">AI Development</span>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <span class="font-medium">Web Development</span>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-400">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <span class="font-medium">Software Dev</span>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center text-red-400">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <span class="font-medium">Video Editing</span>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <span class="font-medium">Graphic Design</span>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-yellow-500/10 flex items-center justify-center text-yellow-400">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <span class="font-medium">Digital Marketing</span>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-3 sm:col-span-2">
+                            <div class="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center text-teal-400">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <span class="font-medium">Creative Thinking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interests -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                        <i class="fas fa-heart text-red-500"></i> Areas of Interest
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="glass-card p-5 rounded-xl border-l-4 border-l-primary">
+                            <h4 class="text-lg font-medium mb-1">Technology Innovation</h4>
+                            <p class="text-sm text-gray-400">Exploring the latest trends and breakthroughs in the tech world.</p>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl border-l-4 border-l-purple-500">
+                            <h4 class="text-lg font-medium mb-1">Content Creation</h4>
+                            <p class="text-sm text-gray-400">Crafting engaging visual stories and digital media.</p>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl border-l-4 border-l-green-500">
+                            <h4 class="text-lg font-medium mb-1">AI Tools & Development</h4>
+                            <p class="text-sm text-gray-400">Leveraging artificial intelligence to automate and create.</p>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl border-l-4 border-l-yellow-500">
+                            <h4 class="text-lg font-medium mb-1">Creative Design & Digital Growth</h4>
+                            <p class="text-sm text-gray-400">Building brands and expanding digital footprint through design.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-slate-900/50 border-y border-slate-800">
+        <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text">Gallery</span></h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">A collection of moments, creative works, and visual explorations.</p>
+            </div>
+
+            <!-- Masonry Grid -->
+            <div class="masonry-grid" id="gallery-container">
+                <!-- Images will be injected here via JavaScript to keep HTML clean -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Presence -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Web <span class="gradient-text">Presence</span></h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full mb-8"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <a href="https://techai.zone.id/" target="_blank" class="glass-card p-8 rounded-2xl text-center group">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-globe text-2xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Portfolio Website</h3>
+                    <p class="text-gray-400 mb-4 text-sm">techai.zone.id</p>
+                    <span class="inline-block text-primary text-sm font-medium">Visit Site <i class="fas fa-external-link-alt ml-1 text-xs"></i></span>
+                </a>
+
+                <a href="https://saqib.zone.id/" target="_blank" class="glass-card p-8 rounded-2xl text-center group">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-window-maximize text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-purple-400 transition-colors">Main Website</h3>
+                    <p class="text-gray-400 mb-4 text-sm">saqib.zone.id</p>
+                    <span class="inline-block text-purple-400 text-sm font-medium">Visit Site <i class="fas fa-external-link-alt ml-1 text-xs"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-900/80 border-t border-slate-800 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[80px] -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full blur-[80px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In <span class="gradient-text">Touch</span></h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Contact Info Cards -->
+                <div class="lg:col-span-1 space-y-4">
+                    <a href="mailto:mrsaqib242242@gmail.com" class="glass-card p-6 rounded-xl flex items-center gap-4 hover:border-primary/50 block">
+                        <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary flex-shrink-0">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-sm text-gray-400 mb-1">Email</p>
+                            <p class="font-medium truncate">mrsaqib242242@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <a href="tel:03478936242" class="glass-card p-6 rounded-xl flex items-center gap-4 hover:border-green-500/50 block">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center text-green-400 flex-shrink-0">
+                            <i class="fas fa-phone-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400 mb-1">Phone</p>
+                            <p class="font-medium">0347-8936242</p>
+                        </div>
+                    </a>
+
+                    <div class="glass-card p-6 rounded-xl flex items-center gap-4">
+                        <div class="w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center text-red-400 flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400 mb-1">Location</p>
+                            <p class="font-medium">Faisalabad, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form (Visual only for this static demo) -->
+                <div class="lg:col-span-2">
+                    <form class="glass-card p-8 rounded-2xl h-full flex flex-col" onsubmit="event.preventDefault(); showNotification('Message feature coming soon! Please use email or phone.');">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                                <input type="text" class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Your Name" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                                <input type="email" class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Your Email" required>
+                            </div>
+                        </div>
+                        <div class="mb-6 flex-grow">
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                            <textarea class="w-full h-full min-h-[150px] bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-600 text-white font-medium py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2">
+                            Send Message <i class="fas fa-paper-plane text-sm"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-2xl font-bold tracking-tighter">
+                SAQIB<span class="text-primary">.</span>
+            </div>
+            
+            <div class="flex gap-4">
+                <a href="https://www.facebook.com/profile.php?id=100085188689033" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-all"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/mr_saqib242" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-gray-400 hover:bg-pink-600 hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@mr_saqib_242" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-gray-400 hover:bg-gray-700 hover:text-white transition-all"><i class="fab fa-tiktok"></i></a>
+                <a href="https://wa.me/923478936242" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-gray-400 hover:bg-green-500 hover:text-white transition-all"><i class="fab fa-whatsapp"></i></a>
+            </div>
+
+            <p class="text-gray-500 text-sm">
+                &copy; <span id="year"></span> Muhammad Saqib. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="fixed inset-0 z-[100] bg-black/90 hidden flex items-center justify-center p-4">
+        <button id="closeModal" class="absolute top-6 right-6 text-white hover:text-primary text-4xl focus:outline-none">&times;</button>
+        <img id="modalImage" src="" alt="Enlarged gallery image" class="max-w-full max-h-[90vh] object-contain rounded-lg border border-slate-700 shadow-2xl">
+    </div>
+
+    <!-- Custom Notification Toast -->
+    <div id="notification" class="fixed bottom-4 right-4 bg-slate-800 border border-slate-700 text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <i class="fas fa-info-circle text-primary"></i>
+        <span id="notificationText">Notification</span>
+    </div>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            menu.classList.toggle('hidden');
+            if(menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        }
+
+        btn.addEventListener('click', toggleMenu);
+
+        // Close mobile menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+
+        // Gallery Images Data
+        const galleryImages = [
+            "https://ik.imagekit.io/shaban/SHABAN-1768573425069_nIPVZQOaT.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768573550507_ArSSmUT0tW.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768573642529_UEEpMXFEkV.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768573647809_L4RIsxMgI.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768573652854__LqIeAU47.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768573659591_abaSpAF-y.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768573669146_5z2ap9EbK.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768573674849_RvEzQQfNI.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768573679202_aZrkl8hRt.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768573689483_NnwuSUKqm.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768573697274_CP3034fDP.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768573705488_jYpVaM2u0.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575063823_VKv0h9E-k.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575091370_Eff9-yBbl.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575128883_e-W-AMj3q.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575146572_S9cSoOYEd.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575153097_cNAjcwYjl.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575206893_2JJlY1Wm0.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575218262_6SqMS7ijo.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575233008_FM9BCgwYX.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575235727_gOIsiMEMW.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575240340_5tz9dWXNo.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575245369_aFwAR5G1A.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575256985_nCso21_yg.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575261320_xDKXsGy9j.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575265565_APidCqJd2.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575273776_12t6fSWUNF.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575281292_KWCWQm1tp.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575289386_Ohy6x5nR7.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575387302_iPzMxeVnf.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575391677_bsAlvqZL9.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575400809_AMhNzr8n3.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575407874_LewPrAdHC.jpg",
+            "https://ik.imagekit.io/shaban/SHABAN-1768575415857_lNqkpn9Iz.jpg"
+        ];
+
+        // Render Gallery
+        const galleryContainer = document.getElementById('gallery-container');
+        
+        galleryImages.forEach((src, index) => {
+            const item = document.createElement('div');
+            item.className = 'masonry-item relative group rounded-xl overflow-hidden cursor-pointer bg-slate-800';
+            
+            // Add loading placeholder color while image loads
+            item.innerHTML = `
+                <img src="${src}" alt="Gallery Image ${index + 1}" loading="lazy" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500 block">
+                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <i class="fas fa-search-plus text-white text-3xl"></i>
+                </div>
+            `;
+            
+            item.addEventListener('click', () => openModal(src));
+            galleryContainer.appendChild(item);
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeBtn = document.getElementById('closeModal');
+
+        function openModal(src) {
+            modalImg.src = src;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeModalHandler() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = ''; // Restore scrolling
+            // Clear src after fade out to prevent flicker on next open
+            setTimeout(() => { modalImg.src = ''; }, 300);
+        }
+
+        closeBtn.addEventListener('click', closeModalHandler);
+        
+        // Close modal on click outside image
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModalHandler();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModalHandler();
+            }
+        });
+
+        // Notification System
+        function showNotification(message) {
+            const notif = document.getElementById('notification');
+            const notifText = document.getElementById('notificationText');
+            
+            notifText.textContent = message;
+            
+            // Show
+            notif.classList.remove('translate-y-24', 'opacity-0');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                notif.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
